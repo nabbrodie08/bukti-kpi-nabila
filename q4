@@ -1,0 +1,912 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bukti KPI · Nabila</title>
+<meta name="claude:search" content="Halaman portofolio bukti capaian KPI Q4 seorang AI Enablement Specialist. Menampilkan skor KPI per indikator dengan progress bar, kartu otomasi pekerjaan per divisi dengan link alat, hasil pretest dan post test workshop, serta review trainer. Bisa disaring per KPI dan dicari per divisi atau nama, bernuansa krem, sage, dan pink dengan huruf serif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,100;1,9..144,300..700,100&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2EFDF; --card:#FBF9F1; --ink:#3F3A34; --muted:#7D756B; --line:#E4DFCB;
+  --sage:#A9B88F; --sage-soft:#DCE4CB; --sage-softer:#EDF1E1; --olive:#6F7C36;
+  --blush:#F6D3D8; --blush-soft:#F7D5DB; --blush-softer:#FCEAED; --rose:#B85C72;
+  --shadow:0 1px 0 rgba(120,110,80,.08),0 10px 30px -18px rgba(120,100,70,.35);
+  --f-serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --f-sans:"Jost","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-hand:"Caveat","Segoe Print","Comic Sans MS",cursive;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#24221E; --card:#2D2A25; --ink:#EFE9DC; --muted:#B5AC9D; --line:#403B33;
+    --sage:#9AAA7E; --sage-soft:#3A4130; --sage-softer:#30352A; --olive:#C3D19B;
+    --blush:#5A3B41; --blush-soft:#4A3237; --blush-softer:#3A2C2F; --rose:#E7A3B3;
+    --shadow:0 1px 0 rgba(0,0,0,.25),0 10px 30px -18px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#24221E; --card:#2D2A25; --ink:#EFE9DC; --muted:#B5AC9D; --line:#403B33;
+  --sage:#9AAA7E; --sage-soft:#3A4130; --sage-softer:#30352A; --olive:#C3D19B;
+  --blush:#5A3B41; --blush-soft:#4A3237; --blush-softer:#3A2C2F; --rose:#E7A3B3;
+  --shadow:0 1px 0 rgba(0,0,0,.25),0 10px 30px -18px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--f-sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{padding:56px 0 28px;position:relative}
+.hero .hand{font:600 26px/1 var(--f-hand);color:var(--rose);transform:rotate(-3deg);display:inline-block;margin-bottom:10px}
+.hero h1{font:300 clamp(44px,8vw,88px)/.95 var(--f-serif);font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.02em;margin:0}
+.hero h1 em{font-style:italic;font-weight:300}
+.hero .who{margin:18px 0 0;color:var(--muted);font-size:17px;max-width:56ch}
+.hero .who b{color:var(--ink);font-weight:500}
+.leaf{position:absolute;right:4%;top:44px;width:120px;height:120px;border-radius:80% 0 80% 0;background:var(--sage-soft);transform:rotate(18deg);opacity:.9}
+.leaf::after{content:"";position:absolute;inset:26px;border-radius:80% 0 80% 0;background:var(--blush-soft)}
+@media (max-width:640px){.leaf{width:70px;height:70px;top:30px;right:16px}.leaf::after{inset:15px}}
+
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:30px 0 8px}
+.tally button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px 18px;transition:background .2s,border-color .2s}
+.tally button:hover{border-color:var(--sage)}
+.tally button[aria-pressed="true"]{background:var(--sage-softer);border-color:var(--sage)}
+.tally .n{font:400 36px/1 var(--f-serif);font-variation-settings:"SOFT" 100}
+.tally .t{display:block;margin-top:6px;font-size:14px;color:var(--muted);line-height:1.35}
+
+/* toolbar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);padding:14px 0;border-bottom:1px dashed var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.search{flex:0 1 240px;min-width:180px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;color:var(--ink)}
+.search::placeholder{color:var(--muted)}
+.theme{border:1px solid var(--line);background:var(--card);border-radius:50%;width:38px;height:38px;font-size:16px}
+
+/* sections */
+section.group{padding:36px 0 8px}
+.group-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.group-head h2{font:400 clamp(26px,4vw,36px)/1.1 var(--f-serif);font-variation-settings:"SOFT" 100;margin:0}
+.group-head .hand{font:500 22px/1 var(--f-hand);color:var(--olive)}
+.group-desc{color:var(--muted);max-width:62ch;margin:0 0 20px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.prev{position:relative;margin:14px 14px 0;border-radius:14px;aspect-ratio:16/10;overflow:hidden;background:var(--sage-softer);border:1px solid var(--line);cursor:zoom-in}
+.prev.blush{background:var(--blush-softer)}
+.prev img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tape{position:absolute;top:-6px;left:50%;width:78px;height:20px;transform:translateX(-50%) rotate(-3deg);background:var(--blush);opacity:.85;z-index:2;border-radius:2px}
+.prev.blush .tape{background:var(--sage-soft)}
+.mock{position:absolute;inset:16px 16px 0;background:var(--card);border-radius:10px 10px 0 0;border:1px solid var(--line);border-bottom:0;padding:10px;display:grid;gap:6px;align-content:start}
+.mock i{display:block;height:8px;border-radius:4px;background:var(--line)}
+.mock .row{display:grid;grid-template-columns:1.2fr 1fr 1fr .7fr;gap:5px}
+.mock .row i:first-child{background:var(--sage-soft)}
+.mock.app{inset:14px 30% 0;border-radius:16px 16px 0 0}
+.mock.app .btn{height:16px;border-radius:999px;background:var(--blush-soft);margin-top:4px}
+.mock.doc i:nth-child(odd){width:85%}
+.prev .note{position:absolute;right:10px;bottom:8px;font:500 18px/1 var(--f-hand);color:var(--muted);background:var(--card);padding:3px 8px;border-radius:8px;z-index:2}
+.body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:12.5px;padding:2px 10px;border-radius:999px;background:var(--sage-softer);color:var(--olive);border:1px solid var(--sage-soft)}
+.tag.pink{background:var(--blush-softer);color:var(--rose);border-color:var(--blush-soft)}
+.owner{font:500 20px/1 var(--f-hand);color:var(--rose);margin-left:auto}
+.card h3{font:500 21px/1.25 var(--f-serif);font-variation-settings:"SOFT" 100;margin:2px 0 0}
+.ba{display:grid;gap:6px;font-size:14.5px;line-height:1.5}
+.ba p{margin:0}
+.ba .k{font-weight:500;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.btn-l{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;border-radius:999px;padding:7px 14px;border:1px solid var(--line);background:transparent}
+.btn-l.main{background:var(--sage);border-color:var(--sage);color:#26301A}
+.btn-l:hover{border-color:var(--sage)}
+.pending{font-size:13.5px;color:var(--muted);font-style:italic}
+.empty{padding:40px 0;text-align:center;color:var(--muted);font:500 24px/1.3 var(--f-hand)}
+
+/* kpi */
+.kpi-sum{display:flex;gap:24px;flex-wrap:wrap;align-items:center;background:var(--blush-softer);border:1px solid var(--blush-soft);border-radius:26px;padding:22px 26px;margin-bottom:16px}
+.kpi-sum .big{font:300 64px/1 var(--f-serif);font-variation-settings:"SOFT" 100}
+.kpi-sum small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.kpi-sum p{flex:1;min-width:240px;margin:0;font-size:15px;color:var(--muted);max-width:56ch}
+.kpi{display:grid;grid-template-columns:1fr auto;gap:8px 24px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 22px;margin-bottom:10px}
+.kpi-sow{font:500 19px/1.3 var(--f-serif);font-variation-settings:"SOFT" 100}
+.kpi-w{font:400 13px var(--f-sans);color:var(--muted);margin-left:6px}
+.kpi-desc{margin:4px 0 10px;font-size:14.5px;color:var(--muted);max-width:68ch}
+.track{height:10px;border-radius:999px;background:var(--sage-softer);border:1px solid var(--line);overflow:hidden}
+.fill{height:100%;border-radius:999px;background:var(--sage)}
+.kpi.mid .fill{background:var(--blush)}
+.kpi-foot{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;margin-top:10px;font-size:13.5px;color:var(--muted)}
+.stat{padding:2px 10px;border-radius:999px;font-size:12.5px;border:1px solid var(--line)}
+.stat.ok{background:var(--sage-softer);color:var(--olive);border-color:var(--sage-soft)}
+.stat.mid{background:var(--blush-softer);color:var(--rose);border-color:var(--blush-soft)}
+.kpi-num{text-align:right;min-width:110px}
+.kpi-num .big{font:300 40px/1 var(--f-serif);font-variation-settings:"SOFT" 100;display:block}
+.kpi.none .kpi-num .big{color:var(--muted)}
+.kpi-num small{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.kpi details{grid-column:1/-1;font-size:14.5px}
+.kpi summary{cursor:pointer;color:var(--rose);font-size:14px;width:max-content}
+.kpi details p{margin:8px 0 0;max-width:72ch}
+.kpi details .muted{color:var(--muted)}
+.kpi details a{display:inline-block;margin-top:8px;font-size:14px}
+@media (max-width:560px){.kpi{grid-template-columns:1fr}.kpi-num{text-align:left}}
+
+/* workshop */
+.ws{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:var(--shadow)}
+.ws-top{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px}
+.ws-big{font:300 52px/1 var(--f-serif);font-variation-settings:"SOFT" 100}
+.ws-big small{font:400 15px/1.3 var(--f-sans);color:var(--muted);display:block;margin-top:6px}
+.legend{display:flex;gap:16px;font-size:13.5px;color:var(--muted);margin-left:auto}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--blush)}
+.legend span.post::before{background:var(--sage)}
+.ws-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:4px 14px;align-items:center;padding:8px 0;border-top:1px dashed var(--line)}
+.ws-name{font-size:14.5px;line-height:1.3}
+.ws-name small{display:block;color:var(--muted);font-size:12.5px}
+.bars{display:grid;gap:4px}
+.b{height:12px;border-radius:999px;background:var(--blush);position:relative;min-width:12px}
+.b.post{background:var(--sage)}
+.b span{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted)}
+.ws-note{margin:16px 0 0;font-size:14.5px;color:var(--muted);max-width:70ch}
+
+.rv-legend span::before{background:var(--blush)}
+.rv-row{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:4px 14px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.rv-row .b span{color:var(--ink)}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.rv-box{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--paper)}
+.rv-box.ok{background:var(--sage-softer);border-color:var(--sage-soft)}
+.rv-box.imp{background:var(--blush-softer);border-color:var(--blush-soft)}
+.rv-box h4{font:500 19px/1.2 var(--f-serif);font-variation-settings:"SOFT" 100;margin:0 0 8px}
+.rv-box ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.5}
+.rv-box li{margin:4px 0}
+.rv-more{margin-top:14px;font-size:14.5px}
+.rv-more summary{cursor:pointer;color:var(--rose);font-size:14px;width:max-content}
+.rv-more dl{margin:10px 0 0;display:grid;gap:10px}
+.rv-more dt{font-weight:500}
+.rv-more dd{margin:2px 0 0;color:var(--muted);max-width:72ch}
+
+footer{padding:48px 0 60px;text-align:center;color:var(--muted)}
+footer .hand{font:500 26px/1 var(--f-hand);color:var(--rose)}
+
+/* dialog */
+dialog{border:0;padding:0;border-radius:26px;background:var(--card);color:var(--ink);width:min(880px,calc(100% - 28px));max-height:calc(100% - 40px);box-shadow:0 30px 80px -20px rgba(60,50,30,.45)}
+dialog::backdrop{background:rgba(60,55,45,.35);backdrop-filter:blur(3px)}
+.dlg{padding:22px;display:grid;gap:14px}
+.dlg-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dlg-head h3{font:400 28px/1.15 var(--f-serif);font-variation-settings:"SOFT" 100;margin:4px 0 0}
+.x{border:1px solid var(--line);background:transparent;border-radius:50%;width:38px;height:38px;flex:none;font-size:18px}
+.dlg .prev{margin:0;cursor:default;aspect-ratio:auto;min-height:220px}
+.dlg .prev img{height:auto;max-height:60vh;object-fit:contain;background:var(--paper)}
+.dlg .prev .mock{position:relative;inset:auto;margin:22px 22px 0;min-height:200px}
+.dlg ul{margin:0;padding-left:20px;font-size:15px}
+.dlg ul li{margin:3px 0}
+.up{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--muted)}
+.up label{cursor:pointer}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.status{font-size:13.5px}
+
+/* ===== v2: rapi & ramah HP ===== */
+.hero{padding-top:56px;padding-bottom:28px}
+.wrap{padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.chips{position:relative}
+.chip{min-height:36px}
+.btn-l{min-height:38px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+/* KPI rows: judul + angka sejajar */
+.kpi{display:block}
+.kpi-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.kpi-head .kpi-num{flex:none;text-align:right;min-width:0}
+.kpi details{margin-top:10px}
+.kpi summary{padding:4px 0}
+.kpi details .btn-l{margin-top:10px}
+/* daftar peserta workshop dilipat */
+.ws-list{margin-top:4px}
+.ws-list>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--rose);background:var(--paper)}
+.ws-list>summary::-webkit-details-marker{display:none}
+.ws-list>summary::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.ws-list[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.ws-list[open]>summary{margin-bottom:8px}
+.ws-list[open]>summary .lbl-open{display:none}
+.ws-list:not([open])>summary .lbl-close{display:none}
+.macro-links{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+/* tombol ke atas */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);font-size:18px;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.theme{display:grid;place-items:center}
+
+@media (max-width:720px){
+  .hero{padding-top:28px;padding-bottom:16px}
+  .hero .hand{font-size:22px;margin-bottom:6px}
+  .hero h1{font-size:clamp(40px,13vw,56px)}
+  .hero .who{font-size:15.5px;margin-top:12px}
+  .tally{grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .tally button{padding:12px 14px;border-radius:16px}
+  .tally .n{font-size:28px}
+  .tally .t{font-size:13px}
+  /* bilah filter: chip digeser ke samping, cari di bawahnya */
+  .bar{padding:10px 0 12px}
+  .bar .wrap{display:grid;grid-template-columns:1fr auto;gap:10px}
+  .chips{grid-column:1/-1;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:20px;scrollbar-width:none;margin:0 -20px;padding:2px 20px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;scroll-snap-align:start;min-height:40px;padding:8px 14px}
+  .search{flex:none;width:100%;min-width:0;font-size:16px;padding:9px 16px}
+  .theme{width:42px;height:42px}
+  section.group{padding:26px 0 4px}
+  .group-head{gap:4px 10px}
+  .group-head h2{font-size:26px}
+  .group-head .hand{font-size:19px}
+  .group-desc{font-size:15px;margin-bottom:14px}
+  .kpi-sum{flex-direction:column;align-items:stretch;padding:18px;gap:12px;border-radius:22px}
+  .kpi-sum .big{font-size:52px}
+  .kpi-sum p{min-width:0;font-size:14.5px}
+  .kpi-sum .btn-l{width:100%;justify-content:center}
+  .kpi{padding:16px;border-radius:18px}
+  .kpi-sow{font-size:17.5px}
+  .kpi-w{display:block;margin:2px 0 0}
+  .kpi-num .big{font-size:30px}
+  .kpi-num small{font-size:12px;max-width:110px;margin-left:auto}
+  .kpi-desc{font-size:14px}
+  .card{border-radius:18px}
+  .prev{margin:12px 12px 0;border-radius:12px}
+  .body{padding:14px 16px 16px}
+  .card h3{font-size:19px}
+  .actions .btn-l{flex:1 1 auto;justify-content:center}
+  .ws{padding:18px 16px;border-radius:20px}
+  .ws-top{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+  .ws-big{font-size:32px}
+  .ws-big small{font-size:12.5px}
+  .legend{grid-column:1/-1;margin-left:0}
+  .ws-row,.rv-row{grid-template-columns:minmax(0,42%) 1fr;gap:4px 10px}
+  .ws-name{font-size:13.5px}
+  .b span{font-size:11.5px}
+  .rv-grid{grid-template-columns:1fr}
+  .rv-box{padding:14px}
+  /* detail: muncul dari bawah */
+  dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-radius:24px 24px 0 0}
+  .dlg{padding:0 16px calc(20px + env(safe-area-inset-bottom))}
+  .dlg-head{position:sticky;top:0;z-index:2;background:var(--card);padding:16px 0 10px;border-bottom:1px dashed var(--line)}
+  .dlg-head h3{font-size:22px}
+  .dlg .prev{min-height:160px}
+  .dlg .actions .btn-l{flex:1 1 auto;justify-content:center}
+  footer{padding:36px 0 80px}
+}
+@media (max-width:380px){
+  .ws-top{grid-template-columns:1fr 1fr}
+  .ws-big{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero h1,.hero .who,.tally{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+  .hero .who{animation-delay:.12s}.tally{animation-delay:.22s}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="leaf" aria-hidden="true"></div>
+  <span class="hand">catatan bukti kerja</span>
+  <h1>Bukti KPI<br><em>Nabila</em></h1>
+  <p class="who"><b>Nabila Tiara Putri</b>, AI Enablement Specialist di Thiqla. Isinya capaian KPI Q4 2026 dan bukti di baliknya: pekerjaan manual tiap divisi yang sudah dibantu otomasi dan AI, lengkap dengan link untuk dibuka langsung.</p>
+  <div class="tally" id="tally"></div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="Saring bukti"></div>
+    <input class="search" id="q" type="search" placeholder="Cari divisi atau nama…" aria-label="Cari divisi atau nama">
+    <button class="theme" id="theme" aria-label="Ganti tema terang atau gelap"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+  </div>
+</div>
+
+<main class="wrap" id="main"></main>
+
+<footer class="wrap">
+  <div class="hand">bismillah, satu per satu.</div>
+  <p>Klik kartu untuk melihat detail dan preview yang lebih besar.</p>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+<button class="totop" id="totop" aria-label="Kembali ke atas">↑</button>
+
+<script>
+const GROUPS = [
+  {id:'kpi', name:'Capaian KPI Q4', hand:'per 30 November 2026', desc:'Persentase capaian setiap KPI di form Q4 2026, dihitung dari bukti yang sudah terkumpul. Angka bisa berubah sampai akhir Desember.'},
+  {id:'repetitif', name:'Pekerjaan repetitif', hand:'yang dulu dikerjakan satu-satu', desc:'Pekerjaan klerikal yang berulang setiap hari atau minggu, kini tercatat, terhitung, atau ditulis otomatis.'},
+  {id:'terpangkas', name:'Pekerjaan berat', hand:'KPI 3, efisiensi waktu', desc:'Pekerjaan yang paling memakan waktu atau perlu dibangun sebagai sistem utuh, kini jauh lebih singkat.'},
+  {id:'macro', name:'Macro-workflow', hand:'KPI 6, aset alur kerja', desc:'Alur kerja otomatis yang menyambungkan input, AI, dan pencatatan dalam satu jalur.'},
+  {id:'workshop', name:'Hasil workshop', hand:'Oktober sampai Desember 2026', desc:'Hasil pretest dan post test peserta workshop sebagai bukti dampak pelatihan.'},
+  {id:'review', name:'Review trainer', hand:'feedback peserta', desc:'Penilaian peserta terhadap trainer, materi, dan fasilitas di workshop Pengenalan AI Claude dan Sanitasi Data, dalam skala 1-10.'},
+  {id:'materi', name:'Materi & arsip pelatihan', hand:'folder L&D di Drive', desc:'Materi, modul, quiz, dan rekap setiap pelatihan yang sudah disiapkan dan dijalankan.'}
+];
+
+const FOLDER_LND = 'https://drive.google.com/drive/folders/1DTVjjb1VdtkwXq6B-eBaD-rzwuhxZalC';
+const MATERI = [
+  {t:'Maximizing Produktivitas Menggunakan AI', d:'18 November 2026', isi:'Rangkuman materi, quiz post test, serta bahan latihan delegasi dan prompt.',
+   links:[{l:'Buka folder', u:'https://drive.google.com/drive/folders/1qS-6D6AFT0rOD_9My4RoRhX75q5SWEgP'},{l:'Rangkuman materi', u:'https://docs.google.com/document/d/18DfVb-JgRV1wQY46XQp4jL5oS10iczR7TxEz_Cotpxo/edit'}]},
+  {t:'Sanitasi & Keamanan Data', k:['privasi','edukasi'], d:'November 2026', isi:'Rangkuman materi sanitasi data, contoh data dummy untuk latihan menyensor data sebelum dibagikan ke AI, serta pretest dan post test workshop 9 Desember 2026.',
+   links:[{l:'Buka folder', u:'https://drive.google.com/drive/folders/1dCoeHBl3R2dZx5EgNFhOqrA-rOW6tHoU'},{l:'Rangkuman materi', u:'https://docs.google.com/document/d/1LRi-muVETv1WawFIILt1963WnDC5DdPXuMDS97PveOA/edit'}]},
+  {t:'Pakta Integritas Privasi Data', k:'privasi', d:'Desember 2026', isi:'Pakta Integritas Privasi Data yang sudah ditandatangani peserta workshop Sanitasi & Keamanan Data. Rekapnya mendaftar 51 orang (peserta 9, 11, dan 15 Desember, karyawan baru saat on boarding, serta Nabila) beserta nilai post test dan status tanda tangan pakta.',
+   links:[{l:'Buka rekap pakta', u:'https://docs.google.com/spreadsheets/d/1Mg4GWqr74s0AkwTx3O_vVeTTzTnyP4Li7tuCI-fEV7o/edit?usp=sharing'},{l:'Buka folder', u:'https://drive.google.com/drive/folders/1MjPv7WVhI5QCrwfh2GF9kOgMMtX0vLQt?usp=sharing'}]},
+  {t:'Claude 101 batch 2', d:'21 Oktober 2026', isi:'Modul ringkasan Claude 101, link PPT, serta quiz pretest dan post test.',
+   links:[{l:'Buka folder', u:'https://drive.google.com/drive/folders/12XsE9ec6kCdrWyWwPiRZrQd42lffGdNy'}]},
+  {t:'Claude 101', d:'14 Oktober 2026', isi:'Materi Claude 101, modul ringkasan, quiz pretest dan post test, beserta hasil jawabannya.',
+   links:[{l:'Buka folder', u:'https://drive.google.com/drive/folders/1fFoLLjIzS1mfDCDw_nRH4fwr1gR1WtJM'}]},
+  {t:'Rekap pretest dan post test', d:'Oktober sampai Desember 2026', isi:'Nilai setiap peserta per workshop dan penilaian keberhasilan pemateri.',
+   links:[{l:'Buka rekap', u:'https://docs.google.com/spreadsheets/d/1ANbZfOFpHJKpG8FoWSRDkxC2PgN4tm2aG4PdP4TJ8Xs/edit'},{l:'Buka folder', u:'https://drive.google.com/drive/folders/1ThhUAuqA1507lqyYs6j6946me4xpuk5U'}]},
+  {t:'Modul untuk peserta', d:'Oktober 2026', isi:'Modul ringkasan Claude 101 yang dibagikan ke peserta setelah workshop.',
+   links:[{l:'Buka folder', u:'https://drive.google.com/drive/folders/1KvAtNh4xXMd9UvUYGJ8I84-ZKsMvS_cL'}]}
+];
+
+function materiHtml(only){
+  const list = MATERI.filter(m => (!only || [].concat(m.k||'edukasi').includes(only))) .filter(m => !query || (m.t+' '+m.isi+' '+m.d).toLowerCase().includes(query));
+  if (!list.length) return '';
+  return `<p style="margin:-6px 0 18px"><a class="btn-l main" href="${FOLDER_LND}" target="_blank" rel="noopener">Buka folder utama L&D</a></p>
+  <div class="grid">${list.map(m => `<article class="card"><div class="body">
+    <div class="meta"><span class="tag">${esc(m.d)}</span></div>
+    <h3>${esc(m.t)}</h3>
+    <div class="ba"><p>${esc(m.isi)}</p></div>
+    <div class="actions">${m.links.map((l,i) => `<a class="btn-l${i===0?' main':''}" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('')}</div>
+  </div></article>`).join('')}</div>`;
+}
+
+const ITEMS = [
+  {id:'sosmed', g:['repetitif'], div:'Sosmed', who:'teh Vita', title:'Pencatatan 24 jam',
+   after:'Pencatatan aktivitas 24 jam tim Sosmed dibantu otomasi.', mock:'sheet', links:[],
+   pending:'Screenshot dari teh Vita menyusul.'},
+  {id:'community', g:['repetitif'], div:'Community', who:'teh Tiara', title:'Sapa pagi & sore serta bahan promosi Sathia',
+   after:'Draf sapa pagi, sapa sore, dan bahan promosi Sathia dibuat otomatis dan terkumpul di satu sheet.', mock:'sheet',
+   links:[{l:'Buka sheet',u:'https://docs.google.com/spreadsheets/d/1U1k-a60qj7yLM0_rLCyU6cPIkrGiCBpyAATab0SCERE/edit?gid=1332871525#gid=1332871525'}]},
+  {id:'audit', g:['repetitif','macro'], div:'Audit', who:'teh Hana', title:'Pengajuan, ACC atasan, dan pengumpulan bukti',
+   before:'Mencatat pengajuan, mengejar ACC dari atasan, dan mengumpulkan bukti satu per satu.',
+   after:'Web app pengajuan yang langsung tercatat ke sheet teh Hana.',
+   plus:['Tercatat otomatis ke sheet teh Hana saat orang mengisi.','Bukti langsung masuk ke Google Drive sesuai format yang teh Hana inginkan.','Email follow up otomatis mulai H+3 untuk bukti pengiriman CA.','Ada skema approval dari leader finance dan releaser.','Ada notifikasi saat setiap tahap disetujui atau ditolak.'],
+   mock:'app', links:[{l:'Buka Payment Order Request',u:'https://tesaudit.netlify.app/'},{l:'Buka web app (Apps Script)',u:'https://script.google.com/macros/s/AKfycbxXrV7mXsXWMDgu3GTQ982NJ1CUn8TlOsQt5FAjYMW68vRU_h1gFoT-oGLfTtdfbizB/exec'}]},
+  {id:'mom', g:['repetitif','macro'], div:'MoM', who:'teh Tria', title:'Generator copywriting sesuai SOP',
+   before:'Membuat copywriting untuk semua keperluan satu per satu, sekitar 1 jam per copywriting.',
+   after:'Teh Tria cukup memasukkan nama produk dan keunggulannya. API Claude dan Gemini sudah ditanamkan ke script di sheet, jadi makna lengkap, makna singkat, copywriting marketplace, dan stiker live langsung dibuat sesuai SOP copywriting (tone, penyesuaian dengan Bunda Sari, dan format), lalu hasilnya otomatis masuk ke sheet. Kini satu copywriting selesai sekitar 20 menit.',
+   plus:['Makna lengkap produk.','Makna singkat produk.','Copywriting marketplace (MP).','Teks stiker live.','Semua mengikuti SOP copywriting yang sudah ditetapkan, termasuk tone dan penyesuaian dengan Bunda Sari.','Waktu per copywriting turun dari sekitar 1 jam menjadi sekitar 20 menit.'],
+   mock:'app', links:[{l:'Buka versi HP',u:'https://script.google.com/a/macros/thiqla.id/s/AKfycbx5OwC00LmlMK1736ev8jJR4LPtbMC-P5rkAHRNMYy01vOVsfmkPnQs7sVDssUa3O4qpQ/exec'},{l:'Buka sheet',u:'https://docs.google.com/spreadsheets/d/1m3yyy7MrG3_JlS-1RTJOonFCGQH8CxRIw9NNkyo8OIk/edit?gid=0#gid=0'}]},
+  {id:'kol', g:['repetitif'], div:'KOL', who:'', title:'Pencatatan ongkir KOL',
+   before:'Buka SPX, lalu memasukkan ongkir ke sheet satu per satu.',
+   after:'Cukup unduh CSV lalu unggah ke Apps Script. Ongkir dan kode pengiriman KOL dalam rentang waktu yang ditentukan langsung tercatat.',
+   mock:'app', links:[], pending:'Tool “Mencatat Ongkir”, link menyusul.'},
+  {id:'affiliate', g:['repetitif'], div:'Affiliate', who:'', title:'Dashboard analisis performa harian',
+   before:'Performa dicek satu per satu.',
+   after:'Unduh file XLSX atau CSV dari TikTok Seller Center, masukkan ke Apps Script, dan dashboard analisis langsung jadi.',
+   mock:'sheet', links:[{l:'Buka dashboard',u:'https://docs.google.com/spreadsheets/d/1zEeDuvVDJbDnmMczdvm3Y_HuS4C6dhDbixr_37q0xkI/edit?gid=1145986846#gid=1145986846'}]},
+  {id:'cc', g:['repetitif'], div:'Content Creator', who:'teh Salma', title:'Generator hook otomatis',
+   after:'Hook besar dibuat otomatis lewat API Claude, dengan Gemini Flash sebagai cadangan, berdasarkan persona Ibu Sari dan 7 pilar konten.',
+   mock:'sheet', links:[{l:'Buka sheet',u:'https://docs.google.com/spreadsheets/d/1a8U33V2ozM8-v9u7sA0JPWPCt5InmVVxzlSqeQZuRNw/edit?usp=drive_web&ouid=111559361166082664052'}]},
+  {id:'violation-img', g:['repetitif'], div:'Violation', who:'teh Tiara', title:'Unduh gambar bukti otomatis ke Drive',
+   before:'Sulit melacak dan mengunduh gambar dari sheet.',
+   after:'Gambar yang dimasukkan ke sheet otomatis terunduh ke Drive sesuai tanggal dan format yang diinginkan.',
+   mock:'sheet', links:[], pending:'Contoh: Dummy_Evidence_Sheet, link menyusul.'},
+  {id:'violation-review', g:['repetitif'], div:'Violation', who:'teh Tiara', title:'Analisis review negatif Shopee',
+   after:'Review negatif Shopee dikumpulkan dengan teknik scraping lalu dianalisis.',
+   mock:'sheet', links:[{l:'Buka sheet',u:'https://docs.google.com/spreadsheets/d/1m8hU0byaxiitIQ6Dl38aaJFwSeTgS_w5WJC2mtkg4IA/edit?usp=drive_web&ouid=111559361166082664052'}]},
+  {id:'ads', g:['repetitif'], div:'Ads', who:'', title:'Top 5 materi iklan dan konten organik',
+   before:'Bolak-balik ke TikTok Seller Center untuk melihat data.',
+   after:'Apps Script menampilkan Top 5 materi iklan, GMV iklan tertinggi, Top 5 konten organik, dan Top 5 interaksi organik. Tim Ads tinggal menganalisis.',
+   mock:'sheet', links:[], pending:'Diuji bersama teh Tammy, link menyusul.'},
+  {id:'hrd', g:['repetitif'], div:'HRD', who:'teh Mia', title:'Pengingat lupa absen dan alfa',
+   before:'Mengecek data presensi satu per satu lalu mengirim pengingat manual ke tiap karyawan.',
+   after:'Cukup unggah CSV presensi. Apps Script langsung menandai siapa yang alfa, lupa clock-in, atau lupa clock-out, menyesuaikan panggilan (Pak, Bu, Kang, Teh), dan menyiapkan pesan WhatsApp untuk tiap orang.',
+   mock:'sheet', links:[{l:'Buka sheet',u:'https://docs.google.com/spreadsheets/d/1pXtreLiFEGnfvWe9ihWSfTZZQvFzpiFQh_nEHONJddA/edit?usp=drive_web&ouid=111559361166082664052'}]},
+  {id:'hrd-terlambat', g:['repetitif'], div:'HRD', who:'teh Mia', title:'Rekap absensi terlambat',
+   before:'Mencocokkan jam masuk dengan jadwal shift secara manual untuk tahu siapa yang terlambat.',
+   after:'Keterlambatan ditandai otomatis dari data presensi dan direkap per karyawan di tab Terlambat, di file yang sama dengan pengingat absensi.',
+   mock:'sheet', links:[{l:'Buka sheet',u:'https://docs.google.com/spreadsheets/d/1pXtreLiFEGnfvWe9ihWSfTZZQvFzpiFQh_nEHONJddA/edit?usp=drive_web&ouid=111559361166082664052'}]},
+  {id:'creative', g:['repetitif'], div:'Creative', who:'', title:'Tugas tercecer terkumpul ke ClickUp',
+   before:'Tugas tersebar di Circle dan Google Sheet, sering tercatat dua kali.',
+   after:'Tugas dari Circle dan Google Sheet dihimpun otomatis ke ClickUp, jadi tidak ada pencatatan ganda.',
+   mock:'doc', links:[], pending:'Dokumen “Intervensi AI Creative”, link menyusul.'},
+  {id:'finance', g:['repetitif'], div:'Finance', who:'', title:'Pencatatan claim gagal COD',
+   after:'Pencatatan claim gagal COD dibuat semi-otomatis.',
+   mock:'doc', links:[{l:'Buka dokumen',u:'https://docs.google.com/document/d/1g7eUw1JChOJe2ghFjnwLtltxoZWjHflJ7-bt6YHTL58/edit?usp=drive_web&ouid=111559361166082664052'}]},
+  {id:'ga', g:['repetitif'], div:'GA', who:'', title:'Jadwal shift otomatis yang adil',
+   after:'Jadwal absensi dibuat otomatis sehingga pembagian merata dan tidak ada yang mendapat shift malam dua kali berturut-turut.',
+   mock:'sheet', links:[{l:'Buka sheet',u:'https://docs.google.com/spreadsheets/d/1eKcfHkV4JFb9eoLf9hk4XBxFBAbsmWQeQ7eNBrAjUaY/edit?usp=drive_web&ouid=111559361166082664052'}]},
+  {id:'toko', g:['terpangkas'], div:'KOL & Affiliate', who:'teh Wulan & kang Bagja', title:'Toko Affiliate & Karyawan',
+   before:'Karyawan dan affiliate harus bertanya dulu ke teh Wulan atau kang Bagja untuk tahu stok dan harga produk sebelum bisa membeli.',
+   after:'Toko online internal yang menampilkan stok dan harga 1.061 produk. Karyawan dan affiliate bisa memilih barang, mengatur keranjang, lalu mengirim pesanan ke admin. Mode Karyawan otomatis pick up tanpa ongkir.',
+   mock:'app', links:[{l:'Buka toko karyawan',u:'https://sites.google.com/thiqla.id/toko-karyawan-thiqla/home'},{l:'Buka toko affiliate',u:'https://script.google.com/a/macros/thiqla.id/s/AKfycbwcx4o_XB22EbAOparvG5xWwuwJrDrybTb4jAJfpx5jvSfihkzk-SzDu_e__cF5RcOn5A/exec?kode=affiliate'}]},
+  {id:'laporan-ai', g:[], div:'Semua divisi', who:'', title:'Dashboard Laporan AI Mingguan',
+   before:'Penggunaan AI tiap divisi tidak tercatat, jadi sulit membuktikan siapa yang benar-benar sudah memakai AI.',
+   after:'Setiap divisi melapor penggunaan AI tiap minggu, lalu laporannya diaudit Nabila (Valid, menunggu validasi, atau perlu revisi) dan Fadila. Dashboard menampilkan persentase divisi aktif, siapa yang sudah lapor minggu ini, laporan yang menunggu audit, dan peta laporan per minggu sepanjang Q4.',
+   mock:'app', links:[{l:'Buka dashboard',u:'https://script.google.com/a/macros/thiqla.id/s/AKfycbwcx63-8R0wxXIJm5LPVrK4ZuaOJ6__4h-WkyL8hVs2twTmK2SFX7hC7yZ330_gpCYN/exec'},{l:'Buka rekap sheet',u:'https://docs.google.com/spreadsheets/d/1RhbQoDUf-T7i13p0A080kLwrgJw6RswMrt20KLUeJK0/edit?usp=sharing'}]},
+  {id:'eo', g:['terpangkas'], div:'EO', who:'teh Ai', title:'Cek stok dan pencatatan barang',
+   after:'Cek stok dan pencatatan barang lewat web app yang bisa dibuka di HP, langsung tersambung ke sheet.',
+   mock:'app', links:[{l:'Buka versi HP',u:'https://script.google.com/a/macros/thiqla.id/s/AKfycbxKfPa1vNyht-xrt99wTrYURWu05MkJstEgQBNW2jCrB52arGXivc7cRe7hL0co4mFk5g/exec'},{l:'Buka sheet',u:'https://docs.google.com/spreadsheets/d/1Bz82uKy6O8CimbXYkpSh9FdKXVdmQrNcoqQ1w8eYjb0/edit?gid=510012#gid=510012'}]}
+];
+
+const WS_SESI = [
+  {t:'Sanitasi & Keamanan Data', k:['privasi','edukasi'], d:'15 Desember 2026', naik:'17 dari 17', note:'Sembilan dari 17 peserta mencapai 100 dan nilai terendah 70. Semua peserta naik, dan 16 dari 17 mencapai target 80; Nurul Sipa masih 70 walau naik dari 10. Kenaikan terbesar di soal masking (3 menjadi 16 dari 17 benar). Fact-check perlu diulang karena hanya 13 dari 17 benar, dan Nurul Sipa perlu tindak lanjut.', rows:[
+    {n:'Dilana Jannah Altin',d:'People & Culture',a:90,b:100},
+    {n:'Mia Sumiati',d:'People & Culture',a:90,b:100},
+    {n:'Hilwa Nurrahmah Fadilah',d:'Customer Data',a:50,b:90},
+    {n:'Wina Maya Febrianti',d:'Social Media Strategy',a:70,b:90},
+    {n:'Shidqi Syahrudin',d:'BCM',a:80,b:100},
+    {n:'Nurul Sipa',d:'Live Shopping',a:10,b:70},
+    {n:'Welly Deselas',d:'Garda',a:70,b:80},
+    {n:'Malik Ismail',d:'Garda',a:50,b:80},
+    {n:'Najwa Kamilatun Nisa',d:'Marketplace',a:80,b:100},
+    {n:'Meisa Asriliasari',d:'Live Shopping',a:60,b:90},
+    {n:'Fithri Riftania',d:'CRM (Intern)',a:60,b:90},
+    {n:'Sinta Marcela',d:'Warehouse & Packing',a:70,b:80},
+    {n:'Syifa Alfiani Dewi',d:'KOL & Affiliate Marketing',a:90,b:100},
+    {n:'Heidy Kemalahati',d:'Creative',a:70,b:100},
+    {n:'Indri Heryani',d:'Customer Service',a:50,b:100},
+    {n:'Zhafira Azzahra Patriatna',d:'Creative',a:50,b:100},
+    {n:'Atika Berliana',d:'Social Media',a:60,b:100}]},
+  {t:'Sanitasi & Keamanan Data', k:['privasi','edukasi'], d:'9 Desember 2026', naik:'21 dari 23', note:'Tujuh belas dari 23 peserta mencapai 100 dan nilai terendah 80. Dua peserta yang tidak naik (NR Lalitha dan Aty) sudah 100 sejak pretest. Alasan API berbayar lebih aman perlu diulang karena 3 peserta masih salah, dan Tasya perlu tindak lanjut.', rows:[
+    {n:'NR Lalitha',d:'People & Culture',a:100,b:100},
+    {n:'Balisya Oktareyani',d:'Live Shopping',a:50,b:90},
+    {n:'Fadila Nur Rizkia',d:'Executive Office',a:70,b:100},
+    {n:'Ahmad Dasuki Taupik',d:'Finance',a:70,b:90},
+    {n:'Rini Lusiani',d:'Warehouse',a:70,b:100},
+    {n:'Aas Lestari',d:'Community',a:60,b:90},
+    {n:'Nida Anida',d:'Marketplace',a:80,b:100},
+    {n:'Fahmi Haryo Bhaskoro',d:'Finance & Administration',a:80,b:100},
+    {n:'Cucu Winesi',d:'Warehouse & Packing',a:60,b:100},
+    {n:'Utami Dwi Andarty',d:'BCM',a:80,b:100},
+    {n:'Vita Artiesta Katalina',d:'Social Media',a:80,b:100},
+    {n:'Tasya Wulandari',d:'Live Shopping',a:70,b:80},
+    {n:'Ira Mulyani',d:'Data',a:90,b:100},
+    {n:'Tiara Ayudira Handiyanto',d:'Community Specialist',a:90,b:100},
+    {n:'Tiara',d:'Customer Service',a:70,b:100},
+    {n:'Ahmad Fauzi',d:'Growth & Marketing',a:80,b:100},
+    {n:'Adim Sonjaya',d:'KOL & Affiliate Marketing',a:80,b:100},
+    {n:'Irawan Saputra',d:'Warehouse & Packing',a:70,b:90},
+    {n:'Tria',d:'BCM',a:80,b:100},
+    {n:'Andini Susana W',d:'Live Shopping',a:50,b:100},
+    {n:'Salma Salsabila Alitriyanti',d:'Content Creator',a:80,b:100},
+    {n:'Nur Rizal Destiawan',d:'General Operation',a:70,b:90},
+    {n:'Aty Widiaty',d:'People & Culture',a:100,b:100}]},
+  {t:'Maximizing Produktivitas Menggunakan AI', d:'18 November 2026', naik:'4 dari 5', note:'Dua dari lima peserta mencapai 100. Teknik prompting (Chain-of-Thought, Few-Shot, Persona Stacking) perlu diulang, dan Ridwan perlu tindak lanjut.', rows:[
+    {n:'Wulan Nur Khofifah',d:'Affiliate Marketing',a:60,b:80},
+    {n:'Shidqi Syahrudin',d:'Growth Marketing',a:70,b:90},
+    {n:'Mia Sumiati',d:'People & Culture',a:80,b:100},
+    {n:'Tasya Wulandari',d:'Live Shopping',a:70,b:100},
+    {n:'Ridwan Maulana',d:'Garda Thiqla',a:60,b:60}]},
+  {t:'Workshop Claude 101', d:'14 Oktober 2026', naik:'6 dari 6', note:'Tiga dari enam peserta mencapai 100. Materi yang perlu diperkuat: pemilihan model, pembeda Skill, Project, dan Artifact, serta kategorisasi data.', rows:[
+    {n:'Ahmad Dasuki Taupik',d:'Finance',a:40,b:70},
+    {n:'Aas Lestari',d:'Community',a:20,b:60},
+    {n:'Nur Azizah',d:'KOL & Influencer Marketing',a:60,b:100},
+    {n:'Cucu Winesi',d:'Warehouse & Packing',a:40,b:100},
+    {n:'Tiara Ayudira Handiyanto',d:'Community',a:30,b:100},
+    {n:'Tiara Salmah',d:'Customer Resolution',a:40,b:70}]}
+];
+const WS = WS_SESI.flatMap(s => s.rows);
+
+const REVIEW = {
+  t:'Review trainer: Pengenalan AI Claude & Sanitasi Data',
+  d:'Form feedback peserta, Oktober sampai Desember 2026',
+  nAi:11, nSan:23,
+  link:{l:'Buka tab Review Nabila', u:'https://docs.google.com/spreadsheets/d/1ANbZfOFpHJKpG8FoWSRDkxC2PgN4tm2aG4PdP4TJ8Xs/edit?gid=1997969418#gid=1997969418'},
+  cats:[
+    {n:'Kepuasan keseluruhan', ai:4.55, san:4.61, a:'Tidak ada nilai di bawah 4 di kedua sesi. Di Sanitasi, 14 dari 23 memberi nilai 5. Di AI Claude, batch 18 November lebih rendah (8,4) dibanding 14 Oktober (9,7), tapi tiap batch hanya 5-6 orang.'},
+    {n:'Kemampuan & keterlibatan trainer', ai:4.55, san:4.57, a:'Banyak pujian spontan. Hanya satu nilai 3 (Sanitasi), dari peserta yang ingin ada jeda untuk bertanya. Kritik yang berulang: tempo terlalu cepat dan penjelasan perlu lebih runut.'},
+    {n:'Materi (kesesuaian & alur)', ai:4.27, san:4.33, a:'Kesesuaian dengan pekerjaan tinggi. Kejelasan alur di AI Claude adalah poin materi terlemah (8,2). Di Sanitasi peserta minta contoh dan studi kasus API yang lebih konkret.'},
+    {n:'Fasilitas (tempat & alat bantu)', ai:4.32, san:4.24, a:'Kenyamanan tempat di Sanitasi adalah nilai terendah dari semua item (7,9): 6 dari 23 memberi Cukup. Slide dinilai baik, kecuali clicker yang sulit dipakai di sesi AI Claude.'},
+    {n:'Peningkatan pemahaman', ai:4.09, san:4.39, a:'Sanitasi lebih kuat: masking, anonimisasi, dan API paling sering disebut siap dipraktikkan. Di AI Claude: Skill, Connector, prompt terstruktur (RACI), dan Apps Script.'},
+    {n:'Kemungkinan diterapkan', ai:4.45, san:4.22, a:'Niat menerapkan tinggi. Kendala: limit akun AI gratis atau pribadi, tidak punya Gemini enterprise, lupa langkah, masking makan waktu, dan API belum dipraktikkan.'},
+    {n:'Kontribusi ke target tim', ai:4.45, san:4.30, a:'Harapan peningkatan konkret lintas divisi: brief konten, analisis data dan KPI, insight KOL, laporan pajak, rekrutmen, jadwal shift, dan proses gudang.'}
+  ],
+  bagus:[
+    'Trainer dinilai 9,1 di kedua sesi, penyampaiannya disebut jelas dan menyenangkan.',
+    '32 dari 34 peserta menilai materi relevan atau sangat relevan, dengan rencana penerapan yang spesifik per divisi.',
+    'Sesi Sanitasi menanamkan kebiasaan berhati-hati memasukkan data ke AI, sejalan dengan rata-rata post test 97.',
+    'Hampir semua peserta minta pelatihan AI lanjutan.'
+  ],
+  improve:[
+    'Tempo terlalu cepat. Perlu cek pemahaman sebelum pindah ke materi berikutnya.',
+    'Porsi praktik kurang, terutama praktik dengan data jobdesk sendiri dan praktik API.',
+    'Kenyamanan tempat di sesi Sanitasi paling rendah (7,9). Clicker sulit dipakai dan sesi 18 November mulai terlambat.',
+    'Akun AI gratis atau pribadi cepat kena limit, dan sebagian peserta tidak punya Gemini enterprise.',
+    'Peserta khawatir lupa langkah sanitasi, masking, dan API key setelah kelas.'
+  ],
+  saran:[
+    'Hands-on API dan Apps Script per kelompok, dengan data jobdesk masing-masing.',
+    'Optimalisasi Gemini kantor, lalu pengenalan tools AI lain.',
+    'Prompting lanjutan serta otomasi analisis data, laporan, dan dashboard per divisi.',
+    'Format kelas: tempo lebih pelan, kuis di setiap materi, cheat sheet untuk pegangan, mulai tepat waktu, alat dicek, dan air minum tersedia.'
+  ]
+};
+function reviewHtml(){
+  const R = REVIEW, n = R.nAi + R.nSan;
+  const cats = R.cats.map(c => Object.assign({}, c, {sAi:c.ai*2, sSan:c.san*2, sAll:(c.ai*R.nAi + c.san*R.nSan)/n*2}));
+  const avg = key => cats.reduce((s,c) => s + c[key], 0) / cats.length;
+  const hay = [R.t, R.d].concat(R.cats.map(c => c.n+' '+c.a), R.bagus, R.improve, R.saran).join(' ').toLowerCase();
+  if (query && !hay.includes(query)) return '';
+  const rows = cats.map(c => `
+    <div class="rv-row">
+      <div class="ws-name">${esc(c.n)}<small>gabungan ${fmt(c.sAll)}</small></div>
+      <div class="bars" role="img" aria-label="${esc(c.n)}: AI Claude ${fmt(c.sAi)}, Sanitasi ${fmt(c.sSan)} dari 10">
+        <div class="b" style="width:calc(${c.sAi*10}% - 40px)"><span>${fmt(c.sAi)}</span></div>
+        <div class="b post" style="width:calc(${c.sSan*10}% - 40px)"><span>${fmt(c.sSan)}</span></div>
+      </div>
+    </div>`).join('');
+  const box = (cls, title, list) => `<div class="rv-box ${cls}"><h4>${title}</h4><ol>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>`;
+  return `<div class="ws">
+    <div class="kpi-sow" style="margin-bottom:2px">${esc(R.t)}</div>
+    <div class="kpi-desc" style="margin:0 0 14px">${esc(R.d)}</div>
+    <div class="ws-top">
+      <div class="ws-big">${fmt(avg('sAll'))}<small>skor gabungan, dari 10</small></div>
+      <div class="ws-big">${fmt(avg('sAi'))}<small>AI Claude (${R.nAi} respons)</small></div>
+      <div class="ws-big">${fmt(avg('sSan'))}<small>Sanitasi (${R.nSan} respons)</small></div>
+      <div class="legend rv-legend"><span>AI Claude</span><span class="post">Sanitasi</span></div>
+    </div>
+    ${rows}
+    <details class="rv-more"><summary>Analisis per kategori</summary><dl>${cats.map(c => `<div><dt>${esc(c.n)} &middot; ${fmt(c.sAll)}</dt><dd>${esc(c.a)}</dd></div>`).join('')}</dl></details>
+    <div class="rv-grid">
+      ${box('ok', 'Yang sudah bagus', R.bagus)}
+      ${box('imp', 'Yang perlu di-improve', R.improve)}
+      ${box('', 'Saran pelatihan', R.saran)}
+    </div>
+    <p class="ws-note">Skor 1-10 adalah rata-rata skala 1-5 dikali 2. Skor gabungan ditimbang sesuai jumlah responden tiap sesi.</p>
+    <div class="actions" style="margin-top:14px"><a class="btn-l main" href="${esc(R.link.u)}" target="_blank" rel="noopener">${esc(R.link.l)}</a></div>
+  </div>`;
+}
+
+const ADOPSI_URL = 'https://docs.google.com/spreadsheets/d/1RhbQoDUf-T7i13p0A080kLwrgJw6RswMrt20KLUeJK0/edit?usp=sharing';
+const FORM_KPI_URL = 'https://docs.google.com/spreadsheets/d/1u00keEo-JmTWDA4R3aC-zLHH1D11VtWi4c_aVgBNkjU/edit';
+const KPI = [
+  {id:'adopsi', no:1, chip:'AI Adoption', sow:'AI Adoption & Behavioral Change', w:20, target:'90%', ach:96/90, show:'96%',
+   kpi:'Persentase manajer dan lead yang tervalidasi aktif memakai automasi dan prompt AI dalam alur kerja.',
+   basis:'24 dari 25 manajer, lead, dan perwakilan divisi sudah berstatus Aktif (minimal satu laporan Valid) di Rekap Laporan Adopsi AI Q4 2026. Daftar 25 orang ini mengikuti daftar manajer, lead, dan perwakilan per divisi.',
+   note:'Belum aktif: Ahmad Dasuki (Finance). Vita dihitung aktif sebagai perwakilan Social Media karena laporannya masuk lewat tab Content Strategist IG, jadi baris Social Media-nya di rekap sebaiknya disatukan. Kolom audit Fadila masih kosong untuk semua orang, padahal KPI menyebut validasi lewat audit Fadila. Catatan: dashboard Laporan AI Mingguan menghitung per divisi (17 dari 20 divisi aktif, 85%; belum aktif: Event Offline, Finance, GA), sedangkan KPI di form menghitung per orang (24 dari 25, 96%). Samakan dulu dengan teh Aty mana yang dipakai, karena hasilnya berbeda.',
+   link:{l:'Buka rekap adopsi AI', u:ADOPSI_URL}},
+  {id:'edukasi', no:2, chip:'Delivering Education', sow:'Delivering Education', w:15, target:'100%', ach:(2/3 + 13/25 + 1)/3, show:'73%',
+   kpi:'Rata-rata penyelenggaraan workshop eksekutif, klinik 1-on-1 dengan seluruh leader, dan workshop pengenalan AI (minimal 3 kali) selama November sampai Desember.',
+   basis:'Rata-rata tiga komponen. Klinik 1-on-1: 13 dari 25 manajer, lead, dan perwakilan divisi sudah didampingi, ditandai baris kuning (Tested) atau hijau (Solved) di Peta Delegasi Pekerjaan, jadi 52%. Workshop pengenalan AI: 2 dari minimal 3 selama Q4, yaitu Claude 101 pada 14 Oktober (rata-rata post test 83,3) dan Maximizing Produktivitas Menggunakan AI pada 18 November (rata-rata post test 86), jadi 67%, tinggal 1 workshop lagi. Workshop eksekutif: terlaksana 9 Desember 2026 lewat workshop Sanitasi & Keamanan Data (23 peserta, rata-rata post test 97,0), jadi 100%.',
+   note:'Sudah klinik: Utami, Hana, Tiara Ayudira, Salma, Martin, Nisa, Tiara Salmah, Ahmad Dasuki, Tasya, Tria, Nida, Fadila, Vita. Belum: Aas, Caesar, Heidy, Ira, Nia, Zhanira, Zalfa, Adim, Wulan, Andini, Ahmad Fauzi, Rini. Proyeksi: setelah 1 workshop pengenalan AI lagi, capaian KPI ini menjadi 84% (skor 12,60).',
+   link:{l:'Buka Peta Delegasi Pekerjaan', u:'https://docs.google.com/spreadsheets/d/1PqvYGehISeVteoihU3aoTqx1e85x2uDrYbUOSqlWd48/edit?gid=312426349#gid=312426349'}, go:'materi'},
+  {id:'efisiensi', no:3, chip:'Time Efficiency', sow:'Time Efficiency & Productivity', w:15, target:'30%', ach:58.4/30, show:'58,4%',
+   kpi:'Rata-rata persentase pemangkasan waktu pengerjaan pada minimal 3 aktivitas repetitif operasional utama.',
+   basis:'Rata-rata pemangkasan waktu 58,4% dari 35 laporan Valid yang mengisi waktu sebelum dan sesudah memakai AI, dari 19 orang di 15 divisi. Totalnya 100,1 jam menjadi 41,1 jam.',
+   note:'Angka berasal dari laporan mandiri karyawan, belum dari Formulir Baseline Waktu bertanda tangan. Satu laporan KOL & Affiliate (3 menjadi 5) ikut dihitung apa adanya.',
+   link:{l:'Buka rekap adopsi AI', u:ADOPSI_URL}, go:'repetitif'},
+  {id:'konten', no:4, chip:'Content Velocity', sow:'Content Velocity Enablement', w:15, target:'naik 50%', ach:1, show:'100%',
+   kpi:'Persentase kenaikan output aset visual, konten, dan copywriting Tim Kreatif dan Marketing per minggu dibanding baseline, divalidasi oleh Tria.',
+   basis:'Waktu membuat satu copywriting turun dari 1 jam menjadi 20 menit (dipangkas 67%). API Claude dan Gemini sudah ditanamkan ke script di sheet, sehingga sistem bisa generate makna lengkap, makna singkat, copywriting marketplace, dan stiker live sesuai SOP copywriting yang telah ditetapkan, baik tone, penyesuaian dengan Bunda Sari, maupun formatnya. Dengan jam kerja yang sama, kapasitas output copywriting naik 3 kali lipat, melewati target naik 50%, sehingga capaian KPI ini dihitung 100%. Menurut Tria, tulisan yang digenerate script lewat API Gemini dan Claude sudah sangat baik dan sesuai.',
+   note:'Masukan improvement: lebih tekankan kata "Percaya Diri", misalnya Percaya Diri Setiap Hari, Percaya Diri Ketemu Tetangga, Percaya Diri Ketemu Ipar, Percaya Diri Ketemu Mertua, Percaya Diri Saat Keluar Rumah, Percaya Diri Saat Ke Pasar, dan Percaya Diri Saat Jemput Anak. Atau mainkan loss aversion, misalnya Anti-Minder Setiap Hari, Anti-Minder Ketemu Tetangga, Anti-Minder Ketemu Ipar, Anti-Minder Ketemu Mertua, Anti-Minder Saat Keluar Rumah, Anti-Minder Saat Ke Pasar, dan Anti-Minder Saat Jemput Anak. Kenaikan output dihitung dari waktu per copywriting, bukan dari jumlah copy per minggu.',
+   link:{l:'Buka generator copywriting', u:'https://script.google.com/a/macros/thiqla.id/s/AKfycbx5OwC00LmlMK1736ev8jJR4LPtbMC-P5rkAHRNMYy01vOVsfmkPnQs7sVDssUa3O4qpQ/exec'}},
+  {id:'cs', no:5, chip:'CS Handling Time', sow:'Cost Avoidance & CS Conversion', w:10, target:'turun 30%', ach:null,
+   kpi:'Persentase penurunan Average Handling Time Tim CS lewat auto-drafting prompt dibanding baseline.',
+   basis:'Periode pengukurannya Desember 2026, jadi belum dimulai.',
+   note:'Perlu baseline Average Handling Time CS sebelum auto-drafting prompt dipakai.'},
+  {id:'workflow', no:6, chip:'Macro-Workflow', sow:'Workflow Asset Development', w:10, target:'3 workflow', ach:2/3, show:'2 dari 3',
+   kpi:'Jumlah Macro-Workflow AI Automation lintas divisi yang terdokumentasi dan tervalidasi memangkas man-hours.',
+   basis:'Dua macro-workflow sudah berjalan. Pertama, generator copywriting MoM untuk teh Tria. Kedua, alur Payment Order Request teh Hana yang menyambungkan pemohon dari semua divisi, approval leader, pengecekan Finance, dan releaser, lengkap dengan notifikasi tiap tahap dan pengingat bukti CA otomatis mulai H+3.',
+   note:'Agar tervalidasi penuh, kedua alur ini perlu didokumentasikan sebagai SOP beserta perkiraan man-hours yang terpangkas. Satu workflow lagi dibutuhkan untuk mencapai target 3.', go:'macro'},
+  {id:'privasi', no:7, chip:'Data Privacy', sow:'Data Privacy & Compliance', w:10, target:'100%', ach:18/23, show:'78%',
+   kpi:'Persentase leader yang lulus modul Sanitasi & Keamanan Data AI dan menandatangani Pakta Integritas Privasi Data.',
+   basis:'Workshop Sanitasi & Keamanan Data sudah berjalan pada 9, 11, dan 15 Desember, dengan rata-rata post test 97,0, 92,0, dan 92,4. Dari 23 leader, 18 sudah ikut workshop dan lulus post test, dan semua peserta sudah menandatangani Pakta Integritas Privasi Data, jadi 18 dari 23 leader sudah lulus modul dan menandatangani pakta (78%).',
+   link:{l:'Buka rekap pelatihan & pakta', u:'https://docs.google.com/spreadsheets/d/1Mg4GWqr74s0AkwTx3O_vVeTTzTnyP4Li7tuCI-fEV7o/edit?usp=sharing'}, go:'materi'},
+  {id:'selfdev', no:8, chip:'Self Development', sow:'Self Development', w:5, target:'90%', ach:1/0.9, show:'100%',
+   kpi:'Skilljar full course dan Dale Carnegie (21 Oktober).',
+   basis:'Dale Carnegie “The Power of Empathy” pada 21 Oktober sudah diikuti, dengan catatan belajar lengkap: keseimbangan empati dan akuntabilitas, 7 langkah empati yang efektif, 4 pilar empati, dan contoh open-ended inquiry. Skilljar full course juga sudah diselesaikan semua. Dua dari dua program selesai, jadi capaiannya 100%.',
+   note:'Bukti penyelesaian Skilljar (sertifikat atau tangkapan layar) menyusul dilampirkan.',
+   link:{l:'Buka catatan Dale Carnegie', u:'https://docs.google.com/document/d/1k4p7VO9SyZjwG4p01OML1Lfb_L3UKPzdVmNnL9hxlwA/edit'}}
+];
+const fmt = (n, d=1) => n.toFixed(d).replace('.', ',');
+
+function kpiHtml(){
+  const done = KPI.filter(k => k.ach != null), pend = KPI.filter(k => k.ach == null);
+  const score = done.reduce((s,k) => s + Math.min(k.ach,1.5)*k.w, 0);
+  const pendW = pend.reduce((s,k) => s + k.w, 0);
+  const list = KPI.filter(k => !query || (k.sow+' '+k.kpi+' '+k.basis).toLowerCase().includes(query));
+  const rows = list.map(k => kpiRow(k)).join('');
+  return `<div class="kpi-sum">
+      <div><span class="big">${fmt(score)}</span><small>skor KPI sementara, dari 100</small></div>
+      <p>Dihitung dengan rumus form: capaian dibagi target (maksimal 150%) dikali bobot. ${done.length} KPI sudah punya data. ${pend.length} KPI lain dengan total bobot ${pendW}% masih menunggu bukti, jadi skor akan naik setelah buktinya masuk.</p>
+      <a class="btn-l main" href="${FORM_KPI_URL}" target="_blank" rel="noopener">Buka form KPI Q4</a>
+    </div>${rows}`;
+}
+
+function kpiRow(k, open){
+    const st = k.ach == null ? ['Perlu data','none'] : k.ach >= 1 ? ['Tercapai','ok'] : ['Berjalan','mid'];
+    const pct = k.ach == null ? 0 : Math.min(k.ach,1)*100;
+    return `<div class="kpi ${st[1]}">
+      <div class="kpi-head">
+        <div class="kpi-sow">${open ? 'Capaian' : esc(k.sow)}<span class="kpi-w">${open ? 'target '+esc(k.target) : 'bobot '+k.w+'%'}</span></div>
+        <div class="kpi-num"><span class="big">${k.ach==null?'–':esc(k.show)}</span><small>${k.ach==null?'belum ada data':'skor '+fmt(Math.min(k.ach,1.5)*k.w,2)+' dari '+k.w+(k.ach>1.5?' (maks 150%)':'')}</small></div>
+      </div>
+      <div>
+        <p class="kpi-desc">${esc(k.kpi)}</p>
+        <div class="track" role="img" aria-label="${k.ach==null?'Belum ada data':'Pencapaian '+fmt(k.ach*100)+'% dari target'}"><div class="fill" style="width:${pct}%"></div></div>
+        <div class="kpi-foot"><span class="stat ${st[1]}">${st[0]}</span><span>target ${esc(k.target)}</span>${k.ach!=null?`<span>${fmt(k.ach*100)}% dari target</span>`:''}</div>
+      </div>
+      <details${open?' open':''}><summary>Dasar perhitungan</summary><p>${esc(k.basis)}</p>${k.note?`<p class="muted">${esc(k.note)}</p>`:''}${k.link?`<a class="btn-l" href="${esc(k.link.u)}" target="_blank" rel="noopener">${esc(k.link.l)}</a> `:''}${open?'':`<button class="btn-l" data-go="${k.id}">Lihat buktinya</button>`}</details>
+    </div>`;
+}
+
+let filter = 'semua', query = '', previews = {}, db = null, assets = null, ref = null, openId = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function count(g){ return g==='workshop' ? WS.length : ITEMS.filter(i => i.g.includes(g)).length; }
+
+function renderTally(){
+  const divs = new Set(ITEMS.filter(i => i.g.length).map(i => i.div)).size;
+  const rows = [
+    {f:'efisiensi', n:count('repetitif'), t:'pekerjaan repetitif yang diotomasi'},
+    {f:'efisiensi', n:count('terpangkas'), t:'pekerjaan berat yang waktunya dipangkas'},
+    {f:'workflow', n:count('macro'), t:'macro-workflow AI'},
+    {f:'semua', n:divs, t:'divisi yang sudah dibantu'}
+  ];
+  $('#tally').innerHTML = rows.map(r => `<button data-f="${r.f}" aria-pressed="${filter===r.f}"><span class="n">${r.n}</span><span class="t">${r.t}</span></button>`).join('');
+  $('#tally').querySelectorAll('button').forEach(b => b.onclick = () => setFilter(b.dataset.f, true));
+}
+
+function renderChips(){
+  const opts = [{id:'semua',name:'Semua'}].concat(KPI.map(k => ({id:k.id, name:k.no+'. '+k.chip})));
+  $('#chips').innerHTML = opts.map(o => `<button class="chip" data-f="${o.id}" aria-pressed="${filter===o.id}">${esc(o.name)}</button>`).join('');
+  $('#chips').querySelectorAll('button').forEach(b => b.onclick = () => setFilter(b.dataset.f));
+}
+
+function setFilter(f, scroll){
+  filter = f; renderTally(); renderChips(); renderMain();
+  const rm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const top = $('#main').getBoundingClientRect().top + scrollY - $('.bar').offsetHeight - 8;
+  if (scroll || scrollY > top) scrollTo({top: Math.max(0, top), behavior: rm});
+  centerChip();
+}
+function centerChip(){
+  const c = $('#chips'), a = c.querySelector('[aria-pressed="true"]');
+  if (a && c.scrollWidth > c.clientWidth) c.scrollTo({left: a.offsetLeft - (c.clientWidth - a.offsetWidth) / 2, behavior: 'smooth'});
+}
+
+function mockHtml(kind){
+  if (kind === 'app') return `<div class="mock app"><i style="width:60%"></i><i></i><i></i><i style="width:70%"></i><div class="btn"></div></div>`;
+  if (kind === 'doc') return `<div class="mock doc"><i style="width:40%;height:10px"></i><i></i><i></i><i></i><i></i><i></i></div>`;
+  let r = ''; for (let k=0;k<6;k++) r += '<div class="row"><i></i><i></i><i></i><i></i></div>';
+  return `<div class="mock">${r}</div>`;
+}
+
+function previewHtml(it, idx){
+  const pid = previews[it.id];
+  const tone = idx % 2 ? ' blush' : '';
+  if (pid) return `<div class="prev${tone}" data-open="${it.id}"><span class="tape"></span><img src="/_blob/${esc(pid)}" alt="Preview ${esc(it.title)}" loading="lazy"></div>`;
+  return `<div class="prev${tone}" data-open="${it.id}"><span class="tape"></span>${mockHtml(it.mock)}<span class="note">preview menyusul</span></div>`;
+}
+
+function linksHtml(it){
+  if (!it.links.length) return `<span class="pending">${esc(it.pending || 'Link menyusul.')}</span>`;
+  return it.links.map((l,i) => `<a class="btn-l${i===0?' main':''}" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.l)}</a>`).join('');
+}
+
+function cardHtml(it, idx){
+  const tags = it.g.map(g => `<span class="tag${g==='macro'?' pink':''}">${esc(GROUPS.find(x=>x.id===g).name)}</span>`).join('');
+  return `<article class="card">
+    ${previewHtml(it, idx)}
+    <div class="body">
+      <div class="meta"><span class="tag pink">${esc(it.div)}</span>${it.who?`<span class="owner">${esc(it.who)}</span>`:''}</div>
+      <h3>${esc(it.title)}</h3>
+      <div class="ba">
+        ${it.before?`<p><span class="k">Dulu:</span> ${esc(it.before)}</p>`:''}
+        <p><span class="k">Sekarang:</span> ${esc(it.after)}</p>
+      </div>
+      <div class="meta">${tags}</div>
+      <div class="actions">${linksHtml(it)}<button class="btn-l" data-open="${it.id}">Lihat detail</button></div>
+    </div>
+  </article>`;
+}
+
+function matches(it){
+  if (!query) return true;
+  const h = [it.div, it.who, it.title, it.after, it.before||''].join(' ').toLowerCase();
+  return h.includes(query);
+}
+
+const CAKUPAN_SANITASI = {total:120, sesi:[['9 Desember',24],['11 Desember',5],['15 Desember',18],['On Boarding',3,'karyawan baru saat on boarding']], tambahan:1};
+function cakupanHtml(){
+  const C = CAKUPAN_SANITASI, n = C.sesi.reduce((s,x) => s + x[1], 0) + C.tambahan, pct = n / C.total * 100;
+  return `<div class="kpi-sum">
+    <div><span class="big">${n}</span><small>dari ${C.total} karyawan Thiqla</small></div>
+    <div style="flex:1;min-width:240px">
+      <p style="max-width:none">${Math.round(pct)}% karyawan sudah mengikuti Sanitasi &amp; Keamanan Data: ${C.sesi.map(x => x[1] + ' ' + (x[2] || 'peserta ' + x[0])).join(', ')}, ditambah Nabila sendiri.</p>
+      <div class="track" style="margin-top:10px" role="img" aria-label="${n} dari ${C.total} karyawan"><div class="fill" style="width:${pct}%"></div></div>
+    </div>
+  </div>`;
+}
+function workshopHtml(only){
+  const list = WS_SESI.filter(s => !only || [].concat(s.k||'edukasi').includes(only));
+  const html = list.map(s => sesiHtml(s)).filter(Boolean).join('<div style="height:16px"></div>');
+  const cak = only !== 'edukasi' && list.some(s => /Sanitasi/.test(s.t)) && (!query || html || 'sanitasi karyawan'.includes(query));
+  return (cak ? cakupanHtml() + (html ? '<div style="height:16px"></div>' : '') : '') + html;
+}
+function sesiHtml(S){
+  const WS = S.rows;
+  const avgA = WS.reduce((s,r)=>s+r.a,0)/WS.length, avgB = WS.reduce((s,r)=>s+r.b,0)/WS.length;
+  const rows = WS.filter(r => !query || (r.n+' '+r.d).toLowerCase().includes(query)).map(r => `
+    <div class="ws-row">
+      <div class="ws-name">${esc(r.n)}<small>${esc(r.d)}</small></div>
+      <div class="bars" role="img" aria-label="${esc(r.n)}: pretest ${r.a}, post test ${r.b}">
+        <div class="b" style="width:calc(${r.a}% - 40px)"><span>${r.a}</span></div>
+        <div class="b post" style="width:calc(${r.b}% - 40px)"><span>${r.b}</span></div>
+      </div>
+    </div>`).join('');
+  if (query && !rows && !(S.t+' workshop').toLowerCase().includes(query)) return '';
+  return `<div class="ws">
+    <div class="kpi-sow" style="margin-bottom:2px">${esc(S.t)}</div>
+    <div class="kpi-desc" style="margin:0 0 14px">${esc(S.d)}</div>
+    <div class="ws-top">
+      <div class="ws-big">${avgA.toFixed(1).replace('.',',')}<small>rata-rata pretest</small></div>
+      <div class="ws-big">${avgB.toFixed(1).replace('.',',')}<small>rata-rata post test</small></div>
+      <div class="ws-big">${esc(S.naik)}<small>peserta skornya naik</small></div>
+      <div class="legend"><span>Pretest</span><span class="post">Post test</span></div>
+    </div>
+    ${!rows ? '<p class="pending">Tidak ada peserta yang cocok dengan pencarian.</p>' : (WS.length > 6 && !query ? `<details class="ws-list"><summary><span class="lbl-open">Lihat nilai ${WS.length} peserta</span><span class="lbl-close">Sembunyikan nilai peserta</span></summary>${rows}</details>` : rows)}
+    <p class="ws-note">${esc(S.note)}</p>
+  </div>`;
+}
+
+const KPI_EV = {adopsi: () => ['laporan-ai'], konten: () => ['mom','cc','community'], workflow: () => ['mom','audit']};
+function kpiDetail(k){
+  let html = `<section class="group"><div class="group-head"><h2>KPI ${k.no}. ${esc(k.sow)}</h2><span class="hand">bobot ${k.w}%</span></div>${kpiRow(k, true)}</section>`;
+  let ev = '';
+  if (k.id === 'efisiensi'){
+    const tabs = ['repetitif','terpangkas'].map(gid => ({g: GROUPS.find(x => x.id === gid), list: ITEMS.filter(i => i.g.includes(gid) && matches(i))}));
+    const cur = tabs.find(t => t.g.id === evTab) || tabs[0];
+    ev += `<div class="chips" role="group" aria-label="Jenis pekerjaan" style="margin:4px 0 14px">${tabs.map(t => `<button class="chip" data-tab="${t.g.id}" aria-pressed="${t===cur}">${esc(t.g.name)} (${t.list.length})</button>`).join('')}</div><p class="group-desc">${esc(cur.g.desc)}</p>${cur.list.length ? `<div class="grid">${cur.list.map(cardHtml).join('')}</div>` : '<p class="pending">Tidak ada yang cocok dengan pencarian.</p>'}`;
+  }
+  if (KPI_EV[k.id]){
+    const list = KPI_EV[k.id]().map(id => ITEMS.find(i => i.id === id)).filter(i => i && matches(i));
+    if (list.length) ev += `<div class="grid">${list.map(cardHtml).join('')}</div>`;
+  }
+  if (k.id === 'edukasi') ev += workshopHtml('edukasi') + '<div style="height:24px"></div>' + reviewHtml() + '<div style="height:24px"></div>' + materiHtml('edukasi');
+  if (k.id === 'privasi') ev += workshopHtml('privasi') + '<div style="height:24px"></div>' + materiHtml('privasi');
+  html += `<section class="group"><div class="group-head"><h2>Bukti pendukung</h2></div>${ev || '<p class="group-desc">Bukti KPI ini ada di bagian Dasar perhitungan di atas, termasuk link sumbernya.</p>'}</section>`;
+  $('#main').innerHTML = html;
+  $('#main').querySelectorAll('[data-open]').forEach(el => el.onclick = () => openDetail(el.dataset.open));
+  $('#main').querySelectorAll('[data-tab]').forEach(el => el.onclick = () => { evTab = el.dataset.tab; kpiDetail(k); });
+}
+let evTab = 'repetitif';
+function renderMain(){
+  const kk = KPI.find(k => k.id === filter);
+  if (kk) return kpiDetail(kk);
+  const show = filter === 'semua' ? GROUPS.map(g => g.id) : [filter];
+  let html = '', any = false, seen = new Set();
+  show.forEach(gid => {
+    const g = GROUPS.find(x => x.id === gid);
+    let inner = '';
+    if (gid === 'kpi'){
+      if (!query || KPI.some(k => (k.sow+' '+k.kpi+' '+k.basis).toLowerCase().includes(query))) inner = kpiHtml();
+    } else if (gid === 'materi'){
+      inner = materiHtml();
+    } else if (gid === 'workshop'){
+      inner = workshopHtml();
+    } else if (gid === 'review'){
+      inner = reviewHtml();
+    } else {
+      const list = ITEMS.filter(i => i.g.includes(gid) && matches(i) && !(filter==='semua' && seen.has(i.id)));
+      list.forEach(i => seen.add(i.id));
+      if (list.length) inner = `<div class="grid">${list.map(cardHtml).join('')}</div>`;
+      else if (filter==='semua' && gid==='macro' && ITEMS.some(i=>i.g.includes('macro') && matches(i))){
+        const m = ITEMS.filter(i=>i.g.includes('macro') && matches(i));
+        inner = `<p class="group-desc">Dua alur ini juga tercatat di pekerjaan repetitif di atas:</p><div class="macro-links">${m.map(i=>`<button class="btn-l" data-open="${i.id}">${esc(i.who ? i.who+': ' : '')}${esc(i.title)}</button>`).join('')}</div>`;
+      }
+    }
+    if (!inner) return;
+    any = true;
+    html += `<section class="group" id="${g.id}">
+      <div class="group-head"><h2>${esc(g.name)}</h2><span class="hand">${esc(g.hand)}</span></div>
+      <p class="group-desc">${esc(g.desc)}</p>${inner}</section>`;
+  });
+  $('#main').innerHTML = any ? html : `<p class="empty">belum ada yang cocok dengan “${esc(query)}”.</p>`;
+  $('#main').querySelectorAll('[data-open]').forEach(el => el.onclick = () => openDetail(el.dataset.open));
+  $('#main').querySelectorAll('[data-go]').forEach(el => el.onclick = () => setFilter(el.dataset.go, true));
+}
+
+function openDetail(id){
+  const it = ITEMS.find(i => i.id === id); if (!it) return;
+  openId = id;
+  const dlg = $('#dlg');
+  const pid = previews[id];
+  dlg.innerHTML = `<div class="dlg">
+    <div class="dlg-head">
+      <div><div class="meta"><span class="tag pink">${esc(it.div)}</span>${it.who?`<span class="owner" style="margin-left:4px">${esc(it.who)}</span>`:''}</div>
+      <h3 id="dlgTitle">${esc(it.title)}</h3></div>
+      <button class="x" aria-label="Tutup">✕</button>
+    </div>
+    <div class="prev${pid?'':' blush'}">${pid?`<img src="/_blob/${esc(pid)}" alt="Preview ${esc(it.title)}">`:mockHtml(it.mock)+'<span class="note">preview menyusul</span>'}</div>
+    <div class="ba">
+      ${it.before?`<p><span class="k">Dulu:</span> ${esc(it.before)}</p>`:''}
+      <p><span class="k">Sekarang:</span> ${esc(it.after)}</p>
+    </div>
+    ${it.plus?`<div><p class="k" style="margin:0 0 4px;color:var(--muted);font-weight:500">Keunggulan</p><ul>${it.plus.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`:''}
+    <div class="actions">${linksHtml(it)}</div>
+    ${assets && ref ? `<div class="up">
+      <label class="btn-l main" tabindex="0">${pid?'Ganti screenshot':'Tambah screenshot'}<input type="file" accept="image/*" id="file"></label>
+      ${pid?'<button class="btn-l" id="rm">Hapus screenshot</button>':''}
+      <span class="status" id="st">Screenshot terlihat oleh semua yang membuka halaman ini.</span>
+    </div>`:''}
+  </div>`;
+  dlg.querySelector('.x').onclick = () => dlg.close();
+  const f = dlg.querySelector('#file');
+  if (f){
+    const lab = f.parentElement;
+    lab.onkeydown = e => { if (e.key==='Enter'||e.key===' '){ e.preventDefault(); f.click(); } };
+    f.onchange = () => f.files[0] && uploadShot(id, f.files[0]);
+  }
+  const rm = dlg.querySelector('#rm'); if (rm) rm.onclick = () => removeShot(id);
+  if (!dlg.open) dlg.showModal();
+}
+$('#dlg').addEventListener('click', e => { if (e.target.id === 'dlg') e.target.close(); });
+$('#dlg').addEventListener('close', () => { openId = null; });
+
+async function uploadShot(id, file){
+  const st = $('#st'); st.textContent = 'Mengunggah…';
+  try{
+    const res = await assets.upload(file);
+    const next = Object.assign({}, previews, {[id]: res.id});
+    await ref.set({map: next});
+    previews = next; renderMain(); openDetail(id);
+    $('#st').textContent = 'Screenshot tersimpan.';
+  }catch(e){ st.textContent = 'Screenshot belum tersimpan (' + (e && e.code || 'gagal') + '). Coba lagi.'; }
+}
+async function removeShot(id){
+  const st = $('#st'); st.textContent = 'Menghapus…';
+  const old = previews[id];
+  try{
+    const next = Object.assign({}, previews); delete next[id];
+    await ref.set({map: next});
+    previews = next;
+    try{ await assets.delete(old); }catch(_){}
+    renderMain(); openDetail(id);
+    $('#st').textContent = 'Screenshot dihapus.';
+  }catch(e){ st.textContent = 'Screenshot belum terhapus (' + (e && e.code || 'gagal') + ').'; }
+}
+
+let qt;
+$('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value.trim().toLowerCase(); renderMain(); }, 120); });
+
+$('#theme').onclick = () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+  try{ localStorage.setItem('tema', root.dataset.theme); }catch(_){}
+};
+try{ const t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.theme = t; }catch(_){}
+
+renderTally(); renderChips(); renderMain();
+const totop = $('#totop');
+addEventListener('scroll', () => totop.classList.toggle('show', scrollY > 900), {passive:true});
+totop.onclick = () => scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+
+(async () => {
+  if (!window.claude || !window.claude.use) return;
+  try{ db = await window.claude.use('db'); }catch(_){ db = null; }
+  if (db){
+    ref = db.doc('bukti/previews');
+    ref.onSnapshot(s => {
+      const d = s.exists ? s.data() : null;
+      previews = (d && d.map && typeof d.map === 'object') ? Object.assign({}, d.map) : {};
+      for (const k in previews) if (!/^[0-9a-f]{32}$/.test(String(previews[k]))) delete previews[k];
+      renderMain();
+      if (openId && !document.activeElement?.closest?.('.up')) openDetail(openId);
+    }, () => {});
+  }
+  try{ assets = await window.claude.use('assets'); }catch(_){ assets = null; }
+  if (openId) openDetail(openId);
+})();
+</script>
+</body>
+</html>
+
+</body></html>
